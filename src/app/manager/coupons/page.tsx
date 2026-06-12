@@ -118,7 +118,18 @@ export default function CouponRules() {
       reset();
     },
     onError: (err: any) => {
-      toast.error(err.response?.data?.message || "Failed to create coupon.");
+      const responseData = err.response?.data;
+      if (responseData?.errorSource && Array.isArray(responseData.errorSource) && responseData.errorSource.length > 0) {
+        const details = responseData.errorSource
+          .map((issue: any) => {
+            const cleanPath = issue.path.replace("body.", "").charAt(0).toUpperCase() + issue.path.replace("body.", "").slice(1);
+            return `• ${cleanPath}: ${issue.message}`;
+          })
+          .join("\n");
+        toast.error(`Validation Failed:\n${details}`, { duration: 6000 });
+      } else {
+        toast.error(responseData?.message || "Failed to create coupon.");
+      }
     }
   });
 

@@ -29,7 +29,7 @@ export default function CustomerDashboardLayout({
       <Navbar />
 
       <RoleGate allowedRoles={["CUSTOMER"]}>
-        <div className="mx-auto max-w-7xl w-full px-4 py-8 sm:px-6 lg:px-8 flex-1">
+        <div className="w-full max-w-[1920px] mx-auto px-4 py-8 sm:px-10 lg:px-16 flex-1">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
             
             {/* Sidebar navigation column */}

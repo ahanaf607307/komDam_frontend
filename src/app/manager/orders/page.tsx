@@ -8,9 +8,11 @@ import Card from "@/components/ui/card";
 import Button from "@/components/ui/button";
 import Badge from "@/components/ui/badge";
 import Skeleton from "@/components/ui/skeleton";
-import { Truck, Search, RefreshCw, Calendar, FileText, ChevronDown, ChevronUp, User } from "lucide-react";
+import { Truck, Search, RefreshCw, Calendar, FileText, ChevronDown, ChevronUp, MessageSquare } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function DispatchOrders() {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState("");
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
@@ -186,15 +188,28 @@ export default function DispatchOrders() {
                         </select>
                       </div>
 
-                      <Button
-                        onClick={() => toggleExpand(order.id)}
-                        variant="secondary"
-                        size="sm"
-                        className="rounded-full !py-1.5 !px-3 !text-[10px]"
-                        rightIcon={isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                      >
-                        {isExpanded ? "Collapse Details" : `Inspect Items (${itemsCount})`}
-                      </Button>
+                      <div className="flex items-center gap-2">
+                        <Button
+                          onClick={() => router.push(`/manager/chats?customerId=${order.user?.id}`)}
+                          variant="ghost"
+                          size="sm"
+                          title={`Message ${order.user?.name} (${order.user?.email})`}
+                          className="rounded-full !py-1.5 !px-2.5 !text-[10px] text-accent-secondary hover:bg-accent-secondary/10 border border-accent-secondary/30 hover:border-accent-secondary"
+                          leftIcon={<MessageSquare size={11} />}
+                        >
+                          Contact
+                        </Button>
+
+                        <Button
+                          onClick={() => toggleExpand(order.id)}
+                          variant="secondary"
+                          size="sm"
+                          className="rounded-full !py-1.5 !px-3 !text-[10px]"
+                          rightIcon={isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                        >
+                          {isExpanded ? "Collapse Details" : `Inspect Items (${itemsCount})`}
+                        </Button>
+                      </div>
                     </div>
                   </div>
 

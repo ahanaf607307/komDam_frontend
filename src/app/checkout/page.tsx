@@ -230,7 +230,7 @@ export default function Checkout() {
       <Navbar />
 
       <RoleGate allowedRoles={["CUSTOMER"]}>
-        <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 flex-1 flex flex-col w-full text-left">
+        <main className="w-full max-w-[1920px] mx-auto px-4 py-12 sm:px-10 lg:px-16 flex-1 flex flex-col text-left">
           
           <div className="flex items-center gap-2 border-b border-border-color pb-6 mb-8 shrink-0">
             <ShoppingCart size={28} className="text-accent-primary" />

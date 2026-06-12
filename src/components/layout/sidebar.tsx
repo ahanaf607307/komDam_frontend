@@ -7,7 +7,8 @@ import { useAuth } from "../../context/auth-context";
 import { BACKEND_URL } from "@/utils/axios";
 import { 
   BarChart3, ShoppingBag, Layers, Boxes, Tag, Percent, Truck, 
-  Sparkles, Users, UserCog, FileText, Home, LogOut, ShieldAlert
+  Sparkles, Users, UserCog, FileText, Home, LogOut, ShieldAlert,
+  MessageSquare, Gift
 } from "lucide-react";
 
 interface SidebarProps {
@@ -21,11 +22,13 @@ export default function Sidebar({ type }: SidebarProps) {
   // 1. Manager Navigation Links
   const managerLinks = [
     { name: "Overview", href: "/manager", icon: BarChart3 },
-    { name: "Manage Products", href: "/manager/products", icon: ShoppingBag },
     { name: "Categories Builder", href: "/manager/categories", icon: Layers },
+    { name: "Manage Products", href: "/manager/products", icon: ShoppingBag },
     { name: "Inventory Stock", href: "/manager/inventory", icon: Boxes },
     { name: "Coupon Rules", href: "/manager/coupons", icon: Tag },
     { name: "Sale Campaigns", href: "/manager/discounts", icon: Percent },
+    { name: "Campaign Offers", href: "/manager/offers", icon: Gift },
+    { name: "Customer Chats", href: "/manager/chats", icon: MessageSquare },
     { name: "Dispatch Orders", href: "/manager/orders", icon: Truck },
     { name: "Ads & Banners", href: "/manager/ads", icon: Sparkles },
   ];

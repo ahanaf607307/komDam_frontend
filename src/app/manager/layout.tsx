@@ -6,6 +6,7 @@ import RoleGate from "../../components/layout/role-gate";
 import { useAuth } from "../../context/auth-context";
 import { BACKEND_URL } from "@/utils/axios";
 import { Bell, Search, ShieldCheck } from "lucide-react";
+import NotificationDropdown from "../../components/layout/NotificationDropdown";
 
 export default function ManagerLayout({
   children,
@@ -16,7 +17,7 @@ export default function ManagerLayout({
 
   return (
     <div className="min-h-screen bg-bg-primary flex">
-      <RoleGate allowedRoles={["MANAGER", "SYSTEM_OWNER"]}>
+      <RoleGate allowedRoles={["MANAGER"]}>
         {/* Manager Navigation Sidebar on Left */}
         <Sidebar type="manager" />
 
@@ -32,10 +33,7 @@ export default function ManagerLayout({
             </div>
 
             <div className="flex items-center gap-6">
-              <div className="relative p-2 text-text-muted hover:text-text-primary hover:scale-105 transition-all cursor-pointer">
-                <Bell size={18} />
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-accent-secondary animate-ping"></span>
-              </div>
+              <NotificationDropdown />
 
               {/* Profile recap display badge */}
               <div className="flex items-center gap-2 border-l border-border-color pl-4">

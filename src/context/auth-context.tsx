@@ -75,6 +75,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     initializeAuth();
   }, []);
 
+  // Listen for auth-expired event (e.g. from Axios interceptor)
+  useEffect(() => {
+    const handleAuthExpired = () => {
+      setAccessToken(null);
+      setUser(null);
+    };
+    if (typeof window !== "undefined") {
+      window.addEventListener("auth-expired", handleAuthExpired);
+      return () => window.removeEventListener("auth-expired", handleAuthExpired);
+    }
+  }, []);
+
   // Login handler
   const login = async (email: string, password: string) => {
     setIsLoading(true);

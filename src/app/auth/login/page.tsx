@@ -77,7 +77,7 @@ function LoginContent() {
   // Developer quick-login presets (extremely helpful for developers/reviewers!)
   const applyPreset = (presetEmail: string) => {
     setValue("email", presetEmail);
-    setValue("password", "admin123"); // Assuming default seed password
+    setValue("password", "123456"); // Using seeded password
     setFormError("");
   };
 
@@ -163,24 +163,31 @@ function LoginContent() {
           </span>
           <div className="grid grid-cols-1 gap-2">
             <button
-              onClick={() => applyPreset("customer@komdam.com")}
+              onClick={() => applyPreset("user1@test.com")}
               className="px-3 py-2 bg-bg-tertiary/60 border border-border-color hover:border-accent-primary hover:text-accent-primary rounded-md text-[10px] font-bold transition-all text-left flex justify-between items-center"
             >
-              <span>Customer Account</span>
+              <span>Customer One</span>
               <Badge variant="primary" className="scale-75">Customer</Badge>
             </button>
             <button
-              onClick={() => applyPreset("manager@komdam.com")}
+              onClick={() => applyPreset("user2@test.com")}
+              className="px-3 py-2 bg-bg-tertiary/60 border border-border-color hover:border-accent-primary hover:text-accent-primary rounded-md text-[10px] font-bold transition-all text-left flex justify-between items-center"
+            >
+              <span>Customer Two</span>
+              <Badge variant="primary" className="scale-75">Customer</Badge>
+            </button>
+            <button
+              onClick={() => applyPreset("manager@test.com")}
               className="px-3 py-2 bg-bg-tertiary/60 border border-border-color hover:border-accent-secondary hover:text-accent-secondary rounded-md text-[10px] font-bold transition-all text-left flex justify-between items-center"
             >
-              <span>Manager Account</span>
+              <span>Platform Manager</span>
               <Badge variant="secondary" className="scale-75">Manager</Badge>
             </button>
             <button
-              onClick={() => applyPreset("owner@komdam.com")}
+              onClick={() => applyPreset("system@test.com")}
               className="px-3 py-2 bg-bg-tertiary/60 border border-border-color hover:border-accent-success hover:text-accent-success rounded-md text-[10px] font-bold transition-all text-left flex justify-between items-center"
             >
-              <span>System Owner Account</span>
+              <span>System Owner</span>
               <Badge variant="success" className="scale-75">Owner</Badge>
             </button>
           </div>

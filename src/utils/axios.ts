@@ -40,6 +40,14 @@ api.interceptors.request.use(
         config.headers.Authorization = `Bearer ${token}`;
       }
     }
+
+    // If sending FormData, remove the Content-Type header so axios
+    // automatically sets multipart/form-data with the correct boundary.
+    // Without this, the default "application/json" header breaks multer file uploads.
+    if (config.data instanceof FormData) {
+      delete config.headers["Content-Type"];
+    }
+
     return config;
   },
   (error) => {
@@ -109,6 +117,7 @@ api.interceptors.response.use(
         if (typeof window !== "undefined") {
           localStorage.removeItem("accessToken");
           localStorage.removeItem("user");
+          window.dispatchEvent(new Event("auth-expired"));
           
           // Only redirect to login if we aren't already on the login or public landing page
           if (!window.location.pathname.startsWith("/auth/") && window.location.pathname !== "/") {

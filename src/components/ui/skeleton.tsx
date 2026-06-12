@@ -1,19 +1,14 @@
-import React from "react";
+import { cn } from "@/lib/utils"
 
-interface SkeletonProps {
-  className?: string;
-  circle?: boolean;
-}
-
-export default function Skeleton({
-  className = "",
-  circle = false,
-}: SkeletonProps) {
+function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={`animate-pulse bg-bg-tertiary ${
-        circle ? "rounded-full" : "rounded-md"
-      } ${className}`}
+      data-slot="skeleton"
+      className={cn("animate-pulse rounded-md bg-muted", className)}
+      {...props}
     />
-  );
+  )
 }
+
+export { Skeleton };
+export default Skeleton;

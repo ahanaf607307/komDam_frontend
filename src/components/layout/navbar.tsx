@@ -8,6 +8,7 @@ import { ShoppingBag, Heart, Search, User, LogOut, Menu, X, Shield, Settings, St
 import { api, BACKEND_URL } from "../../utils/axios";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "../../context/language-context";
+import NotificationDropdown from "./NotificationDropdown";
 
 function NavbarContent() {
   const { user, isAuthenticated, logout } = useAuth();
@@ -60,7 +61,7 @@ function NavbarContent() {
 
   return (
     <nav className="glass sticky top-0 left-0 right-0 z-40 border-b border-border-color bg-bg-primary/80 backdrop-blur-md transition-all duration-300">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-10 lg:px-16">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* 1. Branding / Logo */}
           <div className="flex items-center">
@@ -75,6 +76,10 @@ function NavbarContent() {
           <div className="hidden md:flex items-center gap-6">
             <Link href="/products" className="text-sm font-medium text-text-secondary hover:text-accent-primary transition-all">
               {t("browse_products")}
+            </Link>
+            <Link href="/deals" className="text-sm font-medium text-text-secondary hover:text-accent-primary transition-all flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-secondary animate-pulse" />
+              Hot Deals
             </Link>
           </div>
 
@@ -124,6 +129,11 @@ function NavbarContent() {
                   )}
                 </Link>
               </>
+            )}
+
+            {/* Notification Dropdown */}
+            {isAuthenticated && user?.role !== "SYSTEM_OWNER" && (
+              <NotificationDropdown />
             )}
 
             {/* Authorization Actions */}
@@ -261,6 +271,14 @@ function NavbarContent() {
               className="text-text-secondary hover:text-accent-primary px-2 py-1.5 rounded-md hover:bg-bg-input/40 transition-all"
             >
               {t("browse_products")}
+            </Link>
+            <Link
+              href="/deals"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-text-secondary hover:text-accent-primary px-2 py-1.5 rounded-md hover:bg-bg-input/40 transition-all flex items-center gap-2"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-secondary animate-pulse" />
+              Hot Deals
             </Link>
             {isAuthenticated && user?.role === "CUSTOMER" && (
               <>

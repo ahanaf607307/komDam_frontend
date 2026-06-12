@@ -29,7 +29,7 @@ function PaymentSuccessContent() {
 
     const confirmPayment = async () => {
       try {
-        await api.post("/payments/stripe/confirm-payment", {
+        await api.post("/payment/confirm-payment", {
           orderId,
           sessionId
         });
